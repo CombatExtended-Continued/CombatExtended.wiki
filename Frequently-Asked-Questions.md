@@ -6,10 +6,6 @@ I generally load it medium-high on the list, after framework mods (JecTools, Hug
 
 Ammunition for most weapons is made the Loading Bench, which is unlocked when you research Machining. Mortar shells, grenades, and other items are produced at the Machining Table.
 
-**Does this work with [Multiplayer Mod]?**
-
-No idea. Even if it doesn’t, in all likelihood there’s very little we can do from our end.
-
 **Why are my doctors using medicine, but wounds aren’t healing?**
 
 Turn off Combat Medic. And read the description (of Combat Extended or Combat Medic) carefully next time, stupid.
