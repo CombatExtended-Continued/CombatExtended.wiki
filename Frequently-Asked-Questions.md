@@ -6,10 +6,6 @@ I generally load it medium-high on the list, after framework mods (JecTools, Hug
 
 Ammunition for most weapons is made the Loading Bench, which is unlocked when you research Machining. Mortar shells, grenades, and other items are produced at the Machining Table.
 
-**Why are my doctors using medicine, but wounds aren’t healing?**
-
-Turn off Combat Medic. And read the description (of Combat Extended or Combat Medic) carefully next time, stupid.
-
 **Why are Centipedes so hard to kill?**
 
 Because, they have the size and firepower of an infantry fighting vehicle—you wouldn't try to kill a BMP with small arms fire, would you? They’re specifically intended to attack fortifications and break static defensive lines, and to that end they require specialized equipment and tactics to defeat. Combat Extended includes a variety of EMP munitions and dedicated anti-tank weaponry—use them well.
