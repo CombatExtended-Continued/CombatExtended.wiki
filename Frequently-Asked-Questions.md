@@ -1,6 +1,6 @@
 **Where should Combat Extended be in my load order?**
 
-Generally, it should be loaded medium-high on the list, after Core and framework mods (JecTools, HugsLib, etc.). This may vary somewhat based upon your particular mod list. Remember to load dependencies, such as CE Guns and compatibility patches, after the core mod. 
+Generally, it should be loaded medium-high on the list, after Harmony, Core, and framework mods (JecTools, HugsLib, etc.). This may vary somewhat based upon your particular mod list. Remember to load dependencies, such as CE Guns and compatibility patches, after the core mod. 
 
 **How do I make ammo?**
 
@@ -8,7 +8,7 @@ Ammunition for most weapons is made the Loading Bench, which is unlocked when yo
 
 **Why are Centipedes so hard to kill?**
 
-Because, they have the size and firepower of a high advanced infantry fighting vehicle. They’re specifically intended to attack fortifications and break static defensive lines, and to that end they require specialized equipment and tactics to defeat. Combat Extended includes a variety of EMP munitions and dedicated anti-tank weaponry, and there are a variety of other weapons and utilities available to defeat circumvent their armor.
+Because, they have the size and firepower of a highly-advanced infantry fighting vehicle. They’re specifically intended to attack fortifications and break static defensive lines, and to that end they require specialized equipment and tactics to defeat. Combat Extended includes a variety of EMP munitions and dedicated anti-tank weaponry, and there are a variety of other weapons and utilities available to defeat circumvent their armor.
 
 **Does [Mod] work with Combat Extended? Does it need a patch?**
 
