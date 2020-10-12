@@ -25,7 +25,7 @@ its current position in order to tell if it crossed an arbitrary line.
 The function you register must have the signature `bool FuncName(ProjectileCE, Thing)`.
 Return `true` if the projectile should be removed.
 
-## Performance Tips
+## Performance
 There are *lots* of CE projectiles flying during a major combat.  You want to take reasonable
 steps to make your callbacks efficient.  **Do not** iterate all things on the map in each 
 invocation.  Instead, if you need to know what shields are on the map, either register/unregister
