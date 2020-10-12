@@ -7,9 +7,10 @@ check the position of projectiles once a tick, some will leak through.  To
 facilitate detecting and stopping CE Projectiles, you can register a callback which
 runs each time a CE projectile moves.
 
-### Registration API
+## Registration API
 
 #### BlockerRegistry.RegisterCheckForCollisionCallback
+
 This function registers a callback which direct fire projectiles call to check if a 
 cell is "solid". You'll want to track either the projectile's origin, or it's previous
 position in order to tell if it crossed an arbitrary line.
@@ -24,14 +25,14 @@ its current position in order to tell if it crossed an arbitrary line.
 The function you register must have the signature `bool FuncName(ProjectileCE, Thing)`.
 Return `true` if the projectile should be removed.
 
-#### Tip for performance
+## Performance Tips
 There are *lots* of CE projectiles flying during a major combat.  You want to take reasonable
 steps to make your callbacks efficient.  **Do not** iterate all things on the map in each 
 invocation.  Instead, if you need to know what shields are on the map, either register/unregister
 them on spawn/despawn, or iterate the map once per tick on the first projectile and cache the result
 until the next tick.
 
-#### Example
+## Example
 Here is a trivial example.  If you need a more complete example, check out the 
 examples in `Source/CombatExtended/Compatibility`.
 ```csharp
