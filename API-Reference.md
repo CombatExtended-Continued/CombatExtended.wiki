@@ -36,20 +36,20 @@ until the next tick.
 Here is a trivial example.  If you need a more complete example, check out the 
 examples in `Source/CombatExtended/Compatibility`.
 ```csharp
-        using CombatExtended.Compatibility;
-        namespace example {
-                [StaticConstructorOnStartup]
-            class Example {
-                        static Example() {
-                                BlockerRegistry.RegisterCheckForCollisionCallback(CheckForCollision);
-                                BlockerRegistry.RegisterImpactSomethingCallback(ImpactSomethingCallback);
-                        }
-                static bool CheckForCollision(ProjectileCE p, IntVec3 cell, Thing launcher) {
-                            return false;
-                        }
-                        static bool ImpactSomethingCallback(ProjectileCE p, Thing launcher) {
-                            return false;
-                        }
-                }
+using CombatExtended.Compatibility;
+namespace example {
+    [StaticConstructorOnStartup]
+    class Example {
+        static Example() {
+            BlockerRegistry.RegisterCheckForCollisionCallback(CheckForCollision);
+            BlockerRegistry.RegisterImpactSomethingCallback(ImpactSomethingCallback);
         }
+        static bool CheckForCollision(ProjectileCE p, IntVec3 cell, Thing launcher) {
+            return false;
+        }
+        static bool ImpactSomethingCallback(ProjectileCE p, Thing launcher) {
+            return false;
+        }
+    }
+}
 ```
