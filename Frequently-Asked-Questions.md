@@ -12,9 +12,9 @@ Because, they have the size and firepower of a highly-advanced infantry fighting
 
 **Does [Mod] work with Combat Extended? Does it need a patch?**
 
-There are, broadly speaking, only a handful of hard incompatibilities with Combat Extended, a fair few of which are already marked appropriately in the About.xml. There are, however, certain kinds of mods that require a compatibility patch to function correctly; these include mods that add factions, apparel, melee or ranged weapons, turrets, or new races or pawns.
+There are, broadly speaking, only a handful of hard incompatibilities with Combat Extended, a fair few of which are already marked appropriately in the About.xml. There are, however, certain kinds of mods that require a compatibility patch to function correctly; these include mods that add factions, apparel, melee or ranged weapons, new crafting materials for apparel or weapons, turrets, or new races or pawns.
 
-Mods that add fairly simple things, such as furniture, workbenches, new materials, etc. shouldn't have any conflicts with Combat Extended and should run just fine. More complex mods introduce a greater potential for a mod conflict and some may require a bit of special attention, but the vast majority should work without any issues.
+Mods that add fairly simple things, such as furniture, workbenches, etc. shouldn't have any conflicts with Combat Extended and should run just fine. More complex mods introduce a greater potential for a mod conflict and some may require a bit of special attention, but the vast majority should work without any issues.
 
 **Does [Mod] have a patch?**
 
