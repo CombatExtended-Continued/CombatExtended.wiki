@@ -143,17 +143,19 @@ Below are a series of overviews for different types of patches in order of compl
 
 </Patch>
 ```
-`<Bulk>` - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
+**`<Bulk>`** - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
 
-`<li>Metallic_Weapon</li>` - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make weapons. In base Combat Extended, this excludes materials like silver and gold, which don't provide much Sharp penetration.
+**`<li>Metallic_Weapon</li>`** - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make weapons. In base Combat Extended, this excludes materials like silver and gold, which don't provide much Sharp penetration.
 
-`<li>Steeled</li>` - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make metallic armor. In base Combat Extended, this consists of Steel and Plasteel.
+**`<li>Steeled</li>`** - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make metallic armor. In base Combat Extended, this consists of Steel and Plasteel.
 
-`<StuffPower_Armor_Sharp>` - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Sharp protection it provides, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
+**<li>SoftArmor</li>** - Though not shown here, this category is applied to materials suitable for making soft, flexible armor similar to modern Kevlar. This includes Devilstrand and Thrumbo leather. Notably, apparel made of a soft armor material always takes at least _some_ damage from Sharp attacks, while hard armor may or may not be damaged depending upon various factors.
 
-`<StuffPower_Armor_Blunt>` - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Blunt protection it provides, as measured in **Megapascals (MPa)**. For most metals, this is 1.5x greater than the Sharp value.
+**`<StuffPower_Armor_Sharp>`** - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Sharp protection it provides, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
 
-`<StuffPower_Armor_Heat>` - For apparel made of this material, this value is multiplied by the thickness of the apparel (`StuffEffectMultiplierArmor`) to find the base amount of Heat protection it provides. Unlike Sharp and Blunt armor types, Combat Extended does not change function of Heat armor--however, it does make changes to the thickness of stuffable apparel that means it may be necessary to adjust the value.
+**`<StuffPower_Armor_Blunt>`** - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Blunt protection it provides, as measured in **Megapascals (MPa)**. For most metals, this is 1.5x greater than the Sharp value.
+
+**`<StuffPower_Armor_Heat>`** - For apparel made of this material, this value is multiplied by the thickness of the apparel (`StuffEffectMultiplierArmor`) to find the base amount of Heat protection it provides. Unlike Sharp and Blunt armor types, Combat Extended does not change function of Heat armor--however, it does make changes to the thickness of stuffable apparel that means it may be necessary to adjust the value.
 
 ## Apparel 
 ```xml
