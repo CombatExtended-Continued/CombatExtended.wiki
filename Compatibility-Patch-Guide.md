@@ -105,34 +105,112 @@ Below are a series of overviews for different types of patches in order of compl
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Steel"]/statBases</xpath>
+		<value>
+			<Bulk>0.03</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Steel"]/stuffProps/categories</xpath>
+		<value>
+			<li>Metallic_Weapon</li>
+			<li>Steeled</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Steel"]/statBases/StuffPower_Armor_Sharp</xpath>
+		<value>
+			<StuffPower_Armor_Sharp>1</StuffPower_Armor_Sharp>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Steel"]/statBases/StuffPower_Armor_Blunt</xpath>
+		<value>
+			<StuffPower_Armor_Blunt>1.5</StuffPower_Armor_Blunt>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Steel"]/statBases/StuffPower_Armor_Heat</xpath>
+		<value>
+			<StuffPower_Armor_Heat>0</StuffPower_Armor_Heat>
+		</value>
+	</Operation>
+
+</Patch>
+```
+`<Bulk>` - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
+
+`<li>Metallic_Weapon</li>` - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make weapons. In base Combat Extended, this excludes materials like silver and gold, which don't provide much Sharp penetration.
+
+`<li>Steeled</li>` - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make metallic armor. In base Combat Extended, this consists of Steel and Plasteel.
+
+`<StuffPower_Armor_Sharp>` - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Sharp protection it provides, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
+
+`<StuffPower_Armor_Blunt>` - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Blunt protection it provides, as measured in **Megapascals (MPa)**. For most metals, this is 1.5x greater than the Sharp value.
+
+`<StuffPower_Armor_Heat>` - For apparel made of this material, this value is multiplied by the thickness of the apparel (`StuffEffectMultiplierArmor`) to find the base amount of Heat protection it provides. Unlike Sharp and Blunt armor types, Combat Extended does not change function of Heat armor--however, it does make changes to the thickness of stuffable apparel that means it may be necessary to adjust the value.
+
+## Apparel 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
 
 
 </Patch>
 ```
 
-## Apparel 
-```xml
-
-```
-
 ## Melee Weapon 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
 ```
 
 ## Ranged Weapon 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
 ```
+## Turret 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
+```
 ## Humanoid/Animal 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
 ```
 
 ## AmmoSet 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
 ```
 
 # Patch Troubleshooting 
