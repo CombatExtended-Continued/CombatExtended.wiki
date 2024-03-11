@@ -97,12 +97,17 @@ If you’re still left with questions, the next place to turn is the Combat Exte
 
 # Making a Patch 
 
-Below are a series of overviews for different types of patches in order of complexity, starting from least complex to most. 
+Below are a series of overviews for different types of patches in order of complexity, starting from least complex to most. The overview will consist of an example patch for the content, followed by a summary of the components. For brevity's sake, these guides will focus chiefly upon stats and considerations unique to Combat Extended.
 
  
 ## Material 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
 
+
+
+</Patch>
 ```
 
 ## Apparel 
