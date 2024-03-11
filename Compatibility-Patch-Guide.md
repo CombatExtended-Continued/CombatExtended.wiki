@@ -162,6 +162,15 @@ Below are a series of overviews for different types of patches in order of compl
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+ 	<!-- Stuffable Armor -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Apparel_TribalHeaddress"]/statBases/StuffEffectMultiplierArmor</xpath>
+		<value>
+			<StuffEffectMultiplierArmor>5</StuffEffectMultiplierArmor>
+		</value>
+	</Operation>
+
+ 	<!-- Non-Stuffable Armor -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases</xpath>
 		<value>
@@ -173,7 +182,7 @@ Below are a series of overviews for different types of patches in order of compl
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases/MaxHitPoints</xpath>
 		<value>
-			<MaxHitPoints>400</MaxHitPoints>
+			<MaxHitPoints>400</MaxHitPoints> <!-- Weapons do more damage in Combat Extended, so it may be sensible to increase armor HP. -->
 		</value>
 	</Operation>
 
@@ -206,7 +215,7 @@ Below are a series of overviews for different types of patches in order of compl
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/apparel/bodyPartGroups</xpath>
 		<value>
-			<li>Hands</li>
+			<li>Hands</li> <!-- In Combat Extended, most power armor protects the hands and feet. -->
 			<li>Feet</li>
 		</value>
 	</Operation>
@@ -259,11 +268,25 @@ Below are a series of overviews for different types of patches in order of compl
 		</value>
 	</Operation>
 
+ 	<!-- Helmet/Hat/Headgear -->
+
 </Patch>
 ```
 **`<Bulk>`** - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
 
 **`<wornBulk>`** - A measure of how encumbering a piece of apparel is to the wearer. For most types of apparel, this is significantly lower than the `<Bulk>`, since it's usually less cumbersome to be wearing something compared to carrying it. For many pieces of common clothing (e.g t-shirt, pants, hats, etc.) that offer little protection or insulation, this value may be 0, because the encumbrance of wearing them is trivial. For most combat helmets, the standard `<wornBulk>` value is 1.  
+
+**`<StuffEffectMultiplierArmor>`** - The thickness of the piece apparel, as measured in milimeters. for stuffed apparel, this is multiplied with the values of the material's `StuffPower_Armor_Sharp` and `StuffPower_Armor_Blunt` stats to find the Sharp and Blunt armor values, respectively.
+
+**`<ArmorRating_Sharp>`** - The amount of protection this apparel provides against Sharp attacks, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
+
+**`<ArmorRating_Blunt>`** - The amount of protection this apparel provides against Blunt attacks, as measured in **Megapascals (MPa)**.
+
+**`<CarryWeight>`** - The amount of additional Mass the wearer of this apparel can carry. Usually found on powered armor, exo-suits, and similar gear.
+
+**`<CarryBulk>`** - The amount of additional Bulk the wearer of this apparel can carry. Usually found on backpacks, chest rigs, and other pieces of apparel with _significant_ storage volume.
+
+**`<li Class="CombatExtended.PartialArmorExt">`** - This ModExtension allows the amount of protection across different body parts covered by a piece of apparel, allowing for the simulation of variable armor thickness. The value under each part and armor type is a multiplier applied to base armor value.
 
 ## Melee Weapon 
 ```xml
