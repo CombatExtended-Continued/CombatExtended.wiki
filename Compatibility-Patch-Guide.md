@@ -149,7 +149,7 @@ Below are a series of overviews for different types of patches in order of compl
 
 **`<li>Steeled</li>`** - A stuff category applied to materials, such as steel and plasteel, that are suitable to being used to make metallic armor. In base Combat Extended, this consists of Steel and Plasteel.
 
-**<li>SoftArmor</li>** - Though not shown here, this category is applied to materials suitable for making soft, flexible armor similar to modern Kevlar. This includes Devilstrand and Thrumbo leather. Notably, apparel made of a soft armor material always takes at least _some_ damage from Sharp attacks, while hard armor may or may not be damaged depending upon various factors.
+**`<li>SoftArmor</li>`** - Though not shown here, this category is applied to materials suitable for making soft, flexible armor similar to modern Kevlar. This includes Devilstrand and Thrumbo leather. Notably, apparel made of a soft armor material always takes at least _some_ damage from Sharp attacks, while hard armor may or may not be damaged depending upon various factors.
 
 **`<StuffPower_Armor_Sharp>`** - For apparel made of this material, this value is multiplied by the thickness of the material (`StuffEffectMultiplierArmor`) to find the base amount of Sharp protection it provides, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
 
@@ -162,10 +162,108 @@ Below are a series of overviews for different types of patches in order of compl
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases</xpath>
+		<value>
+			<Bulk>80</Bulk>
+			<WornBulk>12</WornBulk>
+		</value>
+	</Operation>
 
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases/MaxHitPoints</xpath>
+		<value>
+			<MaxHitPoints>400</MaxHitPoints>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases/ArmorRating_Sharp</xpath>
+		<value>
+			<ArmorRating_Sharp>16</ArmorRating_Sharp>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/statBases/ArmorRating_Blunt</xpath>
+		<value>
+			<ArmorRating_Blunt>34</ArmorRating_Blunt>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]</xpath>
+		<value>
+			<equippedStatOffsets>
+				<CarryWeight>50</CarryWeight>
+				<CarryBulk>8</CarryBulk>
+				<ToxicEnvironmentResistance>0.50</ToxicEnvironmentResistance>
+				<MoveSpeed>0.4</MoveSpeed>
+			</equippedStatOffsets>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]/apparel/bodyPartGroups</xpath>
+		<value>
+			<li>Hands</li>
+			<li>Feet</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[@Name="ApparelArmorReconBase"]</xpath>
+		<value>
+			<li Class="CombatExtended.PartialArmorExt">
+				<stats>
+					<li>
+						<ArmorRating_Sharp>0.60</ArmorRating_Sharp>
+						<parts>
+							<li>Neck</li>
+							<li>Hand</li>
+						</parts>
+					</li>
+					<li>
+						<ArmorRating_Blunt>0.60</ArmorRating_Blunt>
+						<parts>
+							<li>Neck</li>
+							<li>Hand</li>
+						</parts>
+					</li>
+					<li>
+						<ArmorRating_Sharp>0.90</ArmorRating_Sharp>
+						<parts>
+							<li>Leg</li>
+						</parts>
+					</li>
+					<li>
+						<ArmorRating_Blunt>0.90</ArmorRating_Blunt>
+						<parts>
+							<li>Leg</li>
+						</parts>
+					</li>
+					<li>
+						<ArmorRating_Sharp>0.80</ArmorRating_Sharp>
+						<parts>
+							<li>Arm</li>
+						</parts>
+					</li>
+					<li>
+						<ArmorRating_Blunt>0.80</ArmorRating_Blunt>
+						<parts>
+							<li>Arm</li>
+						</parts>
+					</li>
+				</stats>
+			</li>
+		</value>
+	</Operation>
 
 </Patch>
 ```
+**`<Bulk>`** - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
+
+**`<wornBulk>`** - A measure of how encumbering a piece of apparel is to the wearer. For most types of apparel, this is significantly lower than the `<Bulk>`, since it's usually less cumbersome to be wearing something compared to carrying it. For many pieces of common clothing (e.g t-shirt, pants, hats, etc.) that offer little protection or insulation, this value may be 0, because the encumbrance of wearing them is trivial. For most combat helmets, the standard `<wornBulk>` value is 1.  
 
 ## Melee Weapon 
 ```xml
