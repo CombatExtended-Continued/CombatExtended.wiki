@@ -362,7 +362,7 @@ Below are a series of overviews for different types of patches in order of compl
 
 </Patch>
 ```
-A spreadsheet for roughly calculating blunt and sharp melee penetration values can be found [here](https://docs.google.com/spreadsheets/d/1btHl7U8Z3SgtCQKYDCQnQouQ1oYegFDwiAyCb3i1J3M/edit#gid=647442519), but you're encouraged to use other patched weapons for reference.
+**Important:** A spreadsheet for roughly calculating blunt and sharp melee penetration values can be found [here](https://docs.google.com/spreadsheets/d/1btHl7U8Z3SgtCQKYDCQnQouQ1oYegFDwiAyCb3i1J3M/edit#gid=647442519), but you're encouraged to use other patched weapons for reference.
 
 **`<armorPenetrationSharp>`** - The amount of Blunt armor protection this weapon can overcome, measured in millimeters (mm) of steel Rolled Homogenous Armor (RHA).
 
@@ -378,15 +378,142 @@ A spreadsheet for roughly calculating blunt and sharp melee penetration values c
 
 **`<li>CE_OneHandedWeapon</li>`** - Weapons, ranged or melee, with this `weaponTag` can be wielded while wearing a shield. If a pawn has a melee shield equipped alongside a weapon _without_ this tag, they will be unable to attack.
 
-## Ranged Weapon 
+## Ranged Weapon
+**Note:** Some additional fields and nodes have been added to this patch, as denoted by the comments. It is not necessary to include these items in most cases, but they've been inclued for demonstration purposes.
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<Operation Class="PatchOperationReplace">
+		<xpath>
+			Defs/ThingDef[defName="Gun_LMG"]/tools
+		</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>stock</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>8</power>
+					<cooldownTime>1.55</cooldownTime>
+					<chanceFactor>1.5</chanceFactor>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>barrel</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>5</power>
+					<cooldownTime>2.02</cooldownTime>
+					<armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>muzzle</label>
+					<capacities>
+						<li>Poke</li>
+					</capacities>
+					<power>8</power>
+					<cooldownTime>1.55</cooldownTime>
+					<armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+				</li>
+			</tools>
+		</value>
+	</Operation>
 
+	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+		<defName>Gun_LMG</defName>
+		<statBases>
+			<Mass>8.7</Mass>
+			<RangedWeapon_Cooldown>0.56</RangedWeapon_Cooldown>
+			<SightsEfficiency>1</SightsEfficiency>
+			<NightVisionEfficiency_Weapon>0.4</NightVisionEfficiency_Weapon> <!-- Some weapons have have advanced optics that reduce the penalty for shooting in the dark. -->
+			<ShotSpread>0.05</ShotSpread>
+			<SwayFactor>1.37</SwayFactor>
+			<Bulk>12.9</Bulk>
+			<WorkToMake>31500</WorkToMake>
+		</statBases>
+		<costList>
+			<Steel>80</Steel>
+			<WoodLog>10</WoodLog>
+			<ComponentIndustrial>5</ComponentIndustrial>
+		</costList>
+		<Properties>
+			<recoilAmount>1.38</recoilAmount>
+			<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>Bullet_303British_FMJ</defaultProjectile>
+			<warmupTime>1.3</warmupTime>
+			<range>62</range>
+			<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+			<burstShotCount>10</burstShotCount> <!-- Deleting this field will make the weapon fire single shots. -->
+			<soundCast>Shot_CE_BattleRifle</soundCast>
+			<soundCastTail>GunTail_Medium</soundCastTail>
+			<muzzleFlashScale>9</muzzleFlashScale> <!-- The higher this value, the more visible the shooter is when firing in the dark. -->
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+		</Properties>
+		<AmmoUser>
+			<magazineSize>50</magazineSize>
+			<reloadTime>4.9</reloadTime>
+			<ammoSet>AmmoSet_303British</ammoSet>
+			<reloadOneAtATime>True</reloadOneAtATime> <-- Does the shooter reload the weapon one round at a time? -->
+		</AmmoUser>
+		<FireModes>
+			<aimedBurstShotCount>5</aimedBurstShotCount>
+			<aiUseBurstMode>FALSE</aiUseBurstMode>
+			<aiAimMode>SuppressFire</aiAimMode>
+			<noSingleShot>true</noSingleShot> <!-- Prevents automatic weapons from firing single shots, useful for forcing burst fire.-->
+			<noSnapshot>true</noSnapshot> <!-- Prevents the weapon using the `Snapshot` aiming mode. -->
+		</FireModes>
+		<weaponTags>
+			<li>CE_MachineGun</li>
+			<li>CE_AI_LMG</li>
+			<li>Bipod_LMG</li>
+		</weaponTags>
+		<researchPrerequisite>GasOperation</researchPrerequisite>
+		<AllowWithRunAndGun>false</AllowWithRunAndGun> <!-- When the Run And Gun mod is enabled, can this weapon be fired on the move? -->
+	</Operation>
 
 </Patch>
 ```
+**Important:** Stats for most conventional weapons can be calculated using [this spreadsheet.](https://docs.google.com/spreadsheets/d/1S47fnf8fbWTbYIO13EKpjL1AKIkMb3IB4Hu8zW4bfYA/edit#gid=1573763037)
+
+**`<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">`** - This is a custom Patch Operation used by Combat Extended which is specifically intended to patch ranged weapons and effectively combines several PatchOperationAdd and PatchOperationReplace operations into one. It will add or replace fields specified in the operation, but will leave omitted fields in place on the patched gun. For example; you can include a new `<Mass>` in the operation to overwrite the weapon's mass, but deleting that field from the operation will leave the gun's base mass. **Note:** This operation may not work if the weapon `ThingDef` being targeted does not have a `<verbs>` field.
+
+**`<SightsEfficiency>`** - The effectiveness of the weapon's sights. This has a base value of `1` for basic iron sights.
+
+**`<ShotSpread>`** - How much inherent dispersion a weapon's shots have. This is not reduced by shooting skill.
+
+**`<SwayFactor>` ** - How much the weapon sways while being aimed. Usually higher for heavier or one-handed weapons, this is can be reduced by things like shooting in 'Aimed Shot' mode and by higher shooting skill.
+
+**`<recoilAmount>`** - The amount of recoil felt by the shooter from each shot, impacting the accuracy of the next shot. Skilled shooters and firing with a deployed bipod can reduce the effects of recoil.
+
+**`<AmmoUser>** - Contains all the info for the weapon's ammo usage. Deleting this field will allow the gun to fire without consuming ammo or needing to reload, but will restrict it to firing the `defaultProjectile`.
+
+**`<magazineSize>`** - How many times the weapon can fire until it needs to reload.
+
+**`<reloadTime>`** - How long it takes to reload the weapon, in seconds (s).
+
+**`<ammoSet>`** - What `<CombatExtended.AmmoSetDef>` the weapon uses. Deleting this field will allow the gun to fire without consuming ammo while still stopping to 'reload' the magazine. This will restrict the weapon to using the `defaultProjectile`.
+
+**`<reloadOneAtATime>`** - Dictates whether the shooter reloads the weapon one round at a time. The default is `false` and so the field can be omitted for most weapons, but this might be `true` for weapons like tube-fed shotguns and gate-loading revolvers.
+
+**`<FireModes>`** - Controls the weapon's available firing modes. Without this field, the weapon will fire using its `burstShotCount`.
+
+**`<aimedBurstShotCount>`** - How many rounds are fired when in `Burst Fire` mode. Value should not be less than `burstShotCount`. Deleting this field will prevent the weapon from firing in 'Burst' mode.
+
+**`<aiUseBurstMode>`** - For automatic weapons, do the AI fire in 'Burst' (`true`) or 'Auto' (`false`) mode? Default is `False`.
+
+**`<aiAimMode>`** - What fire mode does the AI use for this weapon? Valid choices are `AimedShot`, `SuppressFire`, or `Snapshot`.
+
+**`<li>Bipod_LMG</li>`** - This `weaponTag` gives the weapon a bipod that uses the `Bipod_LMG` stats. Weapons with bipods get penalties or bonuses to recoil, warmup, and sway depending on whether or not the bipod is deployed.
+
 ## Turret 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
