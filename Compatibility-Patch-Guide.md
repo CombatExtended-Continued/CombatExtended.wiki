@@ -490,11 +490,11 @@ Below are a series of overviews for different types of patches in order of compl
 
 **`<ShotSpread>`** - How much inherent dispersion a weapon's shots have. This is not reduced by shooting skill.
 
-**`<SwayFactor>` ** - How much the weapon sways while being aimed. Usually higher for heavier or one-handed weapons, this is can be reduced by things like shooting in 'Aimed Shot' mode and by higher shooting skill.
+**`<SwayFactor>`** - How much the weapon sways while being aimed. Usually higher for heavier or one-handed weapons, this is can be reduced by things like shooting in 'Aimed Shot' mode and by higher shooting skill.
 
 **`<recoilAmount>`** - The amount of recoil felt by the shooter from each shot, impacting the accuracy of the next shot. Skilled shooters and firing with a deployed bipod can reduce the effects of recoil.
 
-**`<AmmoUser>** - Contains all the info for the weapon's ammo usage. Deleting this field will allow the gun to fire without consuming ammo or needing to reload, but will restrict it to firing the `defaultProjectile`.
+**`<AmmoUser>`** - Contains all the info for the weapon's ammo usage. Deleting this field will allow the gun to fire without consuming ammo or needing to reload, but will restrict it to firing the `defaultProjectile`.
 
 **`<magazineSize>`** - How many times the weapon can fire until it needs to reload.
 
@@ -704,7 +704,7 @@ Patching automated turrets is pretty straightforward, you simply need to swap ou
 
 **`<bodyShape>`** - Defines the proportions of the creature's hitbox as set by the corresponding `CombatExtended.BodyShapeDef`.
 
-**`<li Class="CombatExtended.CompProperties_Suppressable" />** - Causes the creature to automatically seek cover when under fire. Animals and creatures lacking a self-preservation instinct don't need this.
+**`<li Class="CombatExtended.CompProperties_Suppressable" />`** - Causes the creature to automatically seek cover when under fire. Animals and creatures lacking a self-preservation instinct don't need this.
 
 **`<compClass>CombatExtended.CompAmmoGiver</compClass>`** - Allows the creature to pass ammo directly from its inventory into the inventory of another creature equipped with a weapon that uses that ammo.
 
