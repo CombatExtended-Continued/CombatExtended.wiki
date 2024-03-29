@@ -512,26 +512,203 @@ Below are a series of overviews for different types of patches in order of compl
 
 **`<aiAimMode>`** - What fire mode does the AI use for this weapon? Valid choices are `AimedShot`, `SuppressFire`, or `Snapshot`.
 
-**`<li>Bipod_LMG</li>`** - This `weaponTag` gives the weapon a bipod that uses the `Bipod_LMG` stats. Weapons with bipods get penalties or bonuses to recoil, warmup, and sway depending on whether or not the bipod is deployed.
+**`<li>Bipod_LMG</li>`** - This `weaponTag` gives the weapon a bipod that uses the `Bipod_LMG` stats. Weapons with bipods get bonuses or penalties to recoil, warmup, and sway depending on whether or not the bipod is deployed.
 
 ## Turret 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/thingClass</xpath>
+		<value>
+			<thingClass>CombatExtended.Building_TurretGunCE</thingClass> <!-- Makes the turret a CE turret. -->
+		</value>
+	</Operation>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/statBases</xpath>
+		<value>
+			<AimingAccuracy>0.25</AimingAccuracy>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/statBases/ShootingAccuracyTurret</xpath>
+		<value>
+			<ShootingAccuracyTurret>0.5</ShootingAccuracyTurret>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/statBases/Mass</xpath>
+		<value>
+			<Mass>25</Mass> <!-- Since this turret is portable, we need appropriate Mass and Bulk stats. -->
+			<Bulk>15</Bulk>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/comps/li[@Class="CompProperties_Explosive"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/comps/li[@Class="CompProperties_Refuelable"]</xpath> <!-- Since we reload from CE's ammo systems, we don't need vanilla's fueling system. -->
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/fillPercent</xpath>
+		<value>
+			<fillPercent>0.85</fillPercent> <!-- In CE, this controls how tall the building is. Turrets shorter than 0.7 won't be able to fire out through embrasures. -->
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Turret_MiniTurret"]/building/turretBurstCooldownTime</xpath>
+		<value>
+			<turretBurstCooldownTime>1.0</turretBurstCooldownTime>
+		</value>
+	</Operation>
 
 </Patch>
 ```
+Patching automated turrets is pretty straightforward, you simply need to swap out a few vanilla elements for their Combat Extended version. The turret's gun is patched just like you would any other ranged weapon.
+
 ## Humanoid/Animal 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="BasePawn"]/inspectorTabs/li[.="ITab_Pawn_Gear"]</xpath>
+		<value>
+			<li>CombatExtended.ITab_Inventory</li>
+		</value>
+	</Operation>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="BasePawn"]/comps</xpath>
+		<value>
+			<li Class="CombatExtended.CompProperties_Inventory" />
+			<li Class="CombatExtended.CompProperties_TacticalManager" />
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[defName="Human"]</xpath>
+		<value>
+			<li Class="CombatExtended.RacePropertiesExtensionCE">
+				<bodyShape>Humanoid</bodyShape>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Human"]/statBases</xpath>
+		<value>
+			<MeleeDodgeChance>1</MeleeDodgeChance>
+			<MeleeCritChance>1</MeleeCritChance>
+			<MeleeParryChance>1</MeleeParryChance>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Human"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>left fist</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>1</power>
+					<cooldownTime>1.26</cooldownTime>
+					<linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+					<armorPenetrationBlunt>0.5</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>right fist</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>1</power>
+					<cooldownTime>1.26</cooldownTime>
+					<linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+					<armorPenetrationBlunt>0.5</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>teeth</label>
+					<capacities>
+						<li>Bite</li>
+					</capacities>
+					<power>1</power>
+					<cooldownTime>2</cooldownTime>
+					<linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+					<chanceFactor>0.07</chanceFactor>
+					<soundMeleeHit>Pawn_Melee_HumanBite_Hit</soundMeleeHit>
+					<soundMeleeMiss>Pawn_Melee_HumanBite_Miss</soundMeleeMiss>
+					<armorPenetrationSharp>0.15</armorPenetrationSharp>
+					<armorPenetrationBlunt>1.0</armorPenetrationBlunt>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>head</label>
+					<capacities>
+						<li>Blunt</li>
+					</capacities>
+					<power>2</power>
+					<cooldownTime>4.49</cooldownTime>
+					<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+					<chanceFactor>0.2</chanceFactor>
+					<armorPenetrationBlunt>0.625</armorPenetrationBlunt>
+				</li>
+			</tools>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+		<value>
+			<li>
+				<compClass>CombatExtended.CompPawnGizmo</compClass>
+			</li>
+			<li Class="CombatExtended.CompProperties_Suppressable" />
+			<li>
+				<compClass>CombatExtended.CompAmmoGiver</compClass>
+			</li>
+			<li Class="CombatExtended.CompProperties_ArmorDurability">
+				<Durability>500</Durability>
+				<Regenerates>true</Regenerates> <!-- Does the armor repair itself over time? -->
+				<RegenInterval>600</RegenInterval> <!-- How long between each regeneration cycle -->
+				<RegenValue>5</RegenValue> <!-- How many points does it regenerate each cycle? -->
+				<<Repairable>true</Repairable> <!-- Can another pawn repair this creature's damaged armor? -->
+				<RepairIngredients> <!-- Does this repair require materials? Without this field, the repair is free.  -->
+					<Steel>5</Steel>
+					<Plasteel>5</Plasteel>
+				</RepairIngredients>
+				<RepairTime>240</RepairTime> <!-- How long does it take to repair the armor? -->
+				<RepairValue>200</RepairValue> <!-- How much armor is restored per repair? -->
+				<CanOverHeal>true</CanOverHeal> <!-- Can the creature's armor have bonus HP added to it by repairing it? -->
+				<MaxOverHeal>500</MaxOverHeal> <!-- If so, how much? -->
+				<MinArmorPct>0.75</MinArmorPct> <!-- What is the minimum percentage all types of the creature's armor can be reduced by? -->
+				<MinArmorValueSharp>14</MinArmorValueSharp> <!-- What is the absolute minimum the creature's armor can be reduced to? -->
+				<MinArmorValueBlunt>30</MinArmorValueBlunt>
+				<MinArmorValueHeat>0.2</MinArmorValueHeat>
+				<MinArmorValueElectric>0.1</MinArmorValueElectric>
+			</li>
+		</value>
+	</Operation>
 
 </Patch>
 ```
+**`<li>CombatExtended.ITab_Inventory</li>`** and **`<li Class="CombatExtended.CompProperties_Inventory" />`** - These two fields swap the vanilla inventory system of for CE's. If your creature inherits from `BasePawn`, they already have it. 
+
+**`<bodyShape>`** - Defines the proportions of the creature's hitbox as set by the corresponding `CombatExtended.BodyShapeDef`.
+
+**`<li Class="CombatExtended.CompProperties_Suppressable" />** - Causes the creature to automatically seek cover when under fire. Animals and creatures lacking a self-preservation instinct don't need this.
+
+**`<compClass>CombatExtended.CompAmmoGiver</compClass>`** - Allows the creature to pass ammo directly from its inventory into the inventory of another creature equipped with a weapon that uses that ammo.
+
+**`<li Class="CombatExtended.CompProperties_ArmorDurability">`** - If the creature has inherent armor values (either naturally or from implants), this section allows that armor to be reduced by incoming damage. Without this field, their natural armor cannot be damaged. 
 
 ## AmmoSet 
 ```xml
