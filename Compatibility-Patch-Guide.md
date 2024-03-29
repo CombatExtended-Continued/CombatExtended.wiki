@@ -386,7 +386,7 @@ Below are a series of overviews for different types of patches in order of compl
 
 	<Operation Class="PatchOperationReplace">
 		<xpath>
-			Defs/ThingDef[defName="Gun_LMG"]/tools
+			Defs/ThingDef[defName="Gun_LMG"]/tools <!-- This works the same as patching a melee weapon. -->
 		</xpath>
 		<value>
 			<tools>
