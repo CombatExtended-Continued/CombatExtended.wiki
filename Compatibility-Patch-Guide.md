@@ -468,8 +468,8 @@ Below are a series of overviews for different types of patches in order of compl
 			<aimedBurstShotCount>5</aimedBurstShotCount>
 			<aiUseBurstMode>FALSE</aiUseBurstMode>
 			<aiAimMode>SuppressFire</aiAimMode>
-			<noSingleShot>true</noSingleShot> <!-- Prevents automatic weapons from firing single shots, useful for forcing burst fire.-->
-			<noSnapshot>true</noSnapshot> <!-- Prevents the weapon using the `Snapshot` aiming mode. -->
+			<noSingleShot>true</noSingleShot> <!-- If true, prevents automatic weapons from firing single shots, useful for forcing burst fire.-->
+			<noSnapshot>true</noSnapshot> <!-- If true, prevents the weapon using the `Snapshot` aiming mode. -->
 		</FireModes>
 		<weaponTags>
 			<li>CE_MachineGun</li>
