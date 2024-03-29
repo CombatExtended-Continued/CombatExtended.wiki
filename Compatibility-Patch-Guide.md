@@ -14,7 +14,7 @@ While the team has created a few built-in autopatchers to (roughly) handle some 
 
 The compatibility requirements of every mod should be evaluated on an individual basis, and there are a few hard and fast rules regarding what does and doesn’t require a compatibility patch. Moreover, there are different degrees of functionality for unpatched mods—some may not work at all without a patch, while others may work fine but still get patched for balance considerations. 
 
-If in doubt, remember this; if it attacks or gets attacked, it likely needs a patch. Beyond that, playtesting the mod content will generally show you what does and doesn’t work. 
+**If in doubt, remember this;** if it attacks or gets attacked, it likely needs a patch. Beyond that, playtesting the mod content will generally show you what does and doesn’t work. 
 
 The following is a non-exhaustive list of mod content that **usually** requires a compatibility patch to be fully functional and balanced with Combat Extended: 
 
@@ -268,8 +268,6 @@ Below are a series of overviews for different types of patches in order of compl
 		</value>
 	</Operation>
 
- 	<!-- Helmet/Hat/Headgear -->
-
 </Patch>
 ```
 **`<Bulk>`** - A measure of how much space an item takes up when carried. Small, compact items have low Bulk, while larger and more cumbersome items have high bulk.
@@ -278,9 +276,9 @@ Below are a series of overviews for different types of patches in order of compl
 
 **`<StuffEffectMultiplierArmor>`** - The thickness of the piece apparel, as measured in milimeters. for stuffed apparel, this is multiplied with the values of the material's `StuffPower_Armor_Sharp` and `StuffPower_Armor_Blunt` stats to find the Sharp and Blunt armor values, respectively.
 
-**`<ArmorRating_Sharp>`** - The amount of protection this apparel provides against Sharp attacks, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
+**`<ArmorRating_Sharp>`** - The amount of protection this apparel provides against Sharp attacks like bullets and blades, as measured in **millimeters (mm) of steel Rolled Homogenous Armor (RHA)**.
 
-**`<ArmorRating_Blunt>`** - The amount of protection this apparel provides against Blunt attacks, as measured in **Megapascals (MPa)**.
+**`<ArmorRating_Blunt>`** - The amount of protection this apparel provides against Blunt attacks like punches and explosive shockwaves, as measured in **Megapascals (MPa)**.
 
 **`<CarryWeight>`** - The amount of additional Mass the wearer of this apparel can carry. Usually found on powered armor, exo-suits, and similar gear.
 
@@ -292,11 +290,90 @@ Below are a series of overviews for different types of patches in order of compl
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Gladius"]/tools</xpath>
+		<value>
+			<tools>
+				<li Class="CombatExtended.ToolCE">
+					<label>handle</label>
+					<capacities>
+						<li>Poke</li>
+					</capacities>
+					<power>2</power>
+					<chanceFactor>0.33</chanceFactor>
+					<cooldownTime>1.44</cooldownTime>
+					<armorPenetrationBlunt>0.425</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>point</label>
+					<capacities>
+						<li>Stab</li>
+					</capacities>
+					<power>27</power>
+					<cooldownTime>1.44</cooldownTime>
+					<armorPenetrationBlunt>0.425</armorPenetrationBlunt>
+					<armorPenetrationSharp>0.48</armorPenetrationSharp>
+					<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
+				</li>
+				<li Class="CombatExtended.ToolCE">
+					<label>edge</label>
+					<capacities>
+						<li>Cut</li>
+					</capacities>
+					<power>20</power>
+					<cooldownTime>1.34</cooldownTime>
+					<armorPenetrationBlunt>0.956</armorPenetrationBlunt>
+					<armorPenetrationSharp>0.43</armorPenetrationSharp>
+					<linkedBodyPartsGroup>Edge</linkedBodyPartsGroup>
+				</li>
+			</tools>
+		</value>
+	</Operation>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Gladius"]/statBases</xpath>
+		<value>
+			<Bulk>3.5</Bulk>
+			<MeleeCounterParryBonus>0.35</MeleeCounterParryBonus>
+		</value>
+	</Operation>
 
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Gladius"]</xpath>
+		<value>
+			<equippedStatOffsets>
+				<MeleeCritChance>0.2</MeleeCritChance>
+				<MeleeParryChance>0.35</MeleeParryChance>
+				<MeleeDodgeChance>0.2</MeleeDodgeChance>
+			</equippedStatOffsets>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Gladius"]/weaponTags</xpath>
+		<value>
+			<li>CE_OneHandedWeapon</li>
+		</value>
+	</Operation>
 
 </Patch>
 ```
+A spreadsheet for roughly calculating blunt and sharp melee penetration values can be found [here](https://docs.google.com/spreadsheets/d/1btHl7U8Z3SgtCQKYDCQnQouQ1oYegFDwiAyCb3i1J3M/edit#gid=647442519), but you're encouraged to use other patched weapons for reference.
+
+**`<armorPenetrationSharp>`** - The amount of Blunt armor protection this weapon can overcome, measured in millimeters (mm) of steel Rolled Homogenous Armor (RHA).
+
+**`<armorPenetrationBlunt>`** - The amount of Blunt armor protection this weapon can overcome, measured in **Megapascals (MPa)**. If a sharp attack--whether a melee blow or projectile--fails to penetrate a target's sharp armor, a reduced portion of the damage (relative sharp penetration / sharp armor value) will be converted to Blunt damage and continue. In other words, a target may still be injured by the force of attacks that failed to penetrate their armor. 
+
+**`<MeleeCritChance>`** - The chance the wielder will land a critical blow against a target. On a critical hit, the attack will deal additional damage and the target will be stunned (blunt attack) or the attack will do double the amount of armor penetration (sharp attack). This tends to be higher for larger, harder-hitting and blunt weapons.
+
+**`<MeleeDodgeChance>`** - The chance the wielder will avoid a melee attack that would've otherwise hit. This tends to be higher for quick weapons that provide a lot of reach, like spears or longswords.
+
+**`<MeleeParryChance>`** - The chance the wielder will block a melee attack that would've otherwise hit them, using their weapon to absorb the incoming damage. This tends to be higher for weapons that are two-handed and have long hafts or blades for the wielder to block with. If the wielder critically succeeds on their parry, they will automatically riposte.
+
+**`<MeleeCounterParryBonus>`** - The ability of a melee weapon to crush through or otherwise circumvent a target's attacks to parry the blow. This tends to be higher for weapons with a lot of reach or with the weight concentrated at the striking end (like a mace or sledgehammer).
+
+**`<li>CE_OneHandedWeapon</li>`** - Weapons, ranged or melee, with this `weaponTag` can be wielded while wearing a shield. If a pawn has a melee shield equipped alongside a weapon _without_ this tag, they will be unable to attack.
 
 ## Ranged Weapon 
 ```xml
