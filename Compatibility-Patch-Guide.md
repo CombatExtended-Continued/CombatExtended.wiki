@@ -94,6 +94,9 @@ The single most useful resource will be the hundreds of integrated patches alrea
 Another set of useful resources are [the spreadsheets used to calculate the stats of various weapons and projectiles](https://github.com/CombatExtended-Continued/CombatExtended/wiki/Stat-&-Balance-Spreadsheets). While these are generally best suited for conventional weapons and projectiles, they can still be a useful resource for more exotic content. **Remember**, these sheets are guidelines and tools, and they’re only as good as the numbers you enter. 
 
 If you’re still left with questions, the next place to turn is the Combat Extended discord server. The community includes a sizable group of contributors and mod authors with experience making and troubleshooting patches. 
+# Patch File Formatting 
+
+...
 
 # Making a Patch 
 
