@@ -850,10 +850,6 @@ Combat Extended's ammo system works off of a system called the AmmoInjector, var
 
 The AmmoSetDef is also what marries the projectile to the ammo item, ensuring that the type of bullet loaded is the same type of bullet that comes out of the barrel. While the details of the ammo system are fairly complicated, you generally don't have to worry about it. In most cases, you can just use an existing ammo set as a template and adjust the stats to your liking.
 
-# Patch Troubleshooting 
-
-... 
-
 # Conclusion
 
 While writing a compatibility patch might seem like a daunting task, most of the work is straightforward copy-pasting and I encourage you to give it a try--it's a great way to give back to the mod! And remember, if you're ever stuck, there are plenty of places you can find help and resources.
