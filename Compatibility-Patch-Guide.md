@@ -852,6 +852,8 @@ The AmmoSetDef is also what marries the projectile to the ammo item, ensuring th
 
 # Patch Troubleshooting 
 
- 
+... 
 
 # Conclusion
+
+While writing a compatibility patch might seem like a daunting task, most of the work is straightforward copy-pasting and I encourage you to give it a try--it's a great way to give back to the mod! And remember, if you're ever stuck, there are plenty of places you can find help and resources.
