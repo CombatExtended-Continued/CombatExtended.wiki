@@ -96,7 +96,27 @@ Another set of useful resources are [the spreadsheets used to calculate the stat
 If you’re still left with questions, the next place to turn is the Combat Extended discord server. The community includes a sizable group of contributors and mod authors with experience making and troubleshooting patches. 
 # Patch File Formatting 
 
-...
+Going forward from the initial 1.5 release, Combat Extended has switched from using `PatchOperationFindMod` for integrated xml compatibility patches (that is, patches contained within CE's files) to the LoadFolders method. Due to a quirk of the LoadFolders system that means files with the same relative path with overwrite each other.
+
+To avoid this, patch folders are structured as follows:
+```
+ModPatches
+  ├ ModName1
+  │ ├ Patches
+  │ │ └ ModName1
+  │ │   └ PatchFile.xml
+  │ └ Defs
+  │   └ ModName1
+  │     └ DefFile.xml 
+  └ ModName2
+    ├ Patches
+    │ └ ModName2
+    │   └ PatchFile.xml
+    └ Defs
+      └ ModName2
+        └ DefFile.xml 
+```
+While this may seem a bit redundant, it provides a unique relative path across all mod patches. Since many files share names across the hundreds of integrated patches, this redundancy prevents files accidentally being overwritten.
 
 # Making a Patch 
 
@@ -689,7 +709,7 @@ Patching automated turrets is pretty straightforward, you simply need to swap ou
 				<RepairValue>200</RepairValue> <!-- How much armor is restored per repair? -->
 				<CanOverHeal>true</CanOverHeal> <!-- Can the creature's armor have bonus HP added to it by repairing it? -->
 				<MaxOverHeal>500</MaxOverHeal> <!-- If so, how much? -->
-				<MinArmorPct>0.75</MinArmorPct> <!-- What is the minimum percentage all types of the creature's armor can be reduced by? -->
+				<MinArmorPct>0.75</MinArmorPct> <!-- What is the minimum percentage all types of the creature's armor can be reduced by? 
 				<MinArmorValueSharp>14</MinArmorValueSharp> <!-- What is the absolute minimum the creature's armor can be reduced to? -->
 				<MinArmorValueBlunt>30</MinArmorValueBlunt>
 				<MinArmorValueHeat>0.2</MinArmorValueHeat>
@@ -700,7 +720,7 @@ Patching automated turrets is pretty straightforward, you simply need to swap ou
 
 </Patch>
 ```
-**`<li>CombatExtended.ITab_Inventory</li>`** and **`<li Class="CombatExtended.CompProperties_Inventory" />`** - These two fields swap the vanilla inventory system of for CE's. If your creature inherits from `BasePawn`, they already have it. 
+**`<li>CombatExtended.ITab_Inventory</li>`** and **`<li Class="CombatExtended.CompProperties_Inventory" />`** - These two fields swap the vanilla inventory system out for CE's. If your creature inherits from `BasePawn`, they already have it. 
 
 **`<bodyShape>`** - Defines the proportions of the creature's hitbox as set by the corresponding `CombatExtended.BodyShapeDef`.
 
@@ -711,14 +731,124 @@ Patching automated turrets is pretty straightforward, you simply need to swap ou
 **`<li Class="CombatExtended.CompProperties_ArmorDurability">`** - If the creature has inherent armor values (either naturally or from implants), this section allows that armor to be reduced by incoming damage. Without this field, their natural armor cannot be damaged. 
 
 ## AmmoSet 
+**Note:** Due to the length of the file, it was necessary to remove redundant elements. You can find the full file in [here](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/Defs/Ammo/Rifle/303British.xml).
+**Important:** [This spreadsheet](https://docs.google.com/spreadsheets/d/1VAAI_fJ7Ky6YdrxUN9e9tajKOShuFWhdq4lH_sTYgP8/edit#gid=1393347070) can be used to find the ammo item and projectile stats for most types of ammo.
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<Patch>
+<Defs>
+
+	<ThingCategoryDef>
+		<defName>Ammo303British</defName> <!-- This is just for stockpile purposes. -->
+		<label>.303 British</label>
+		<parent>AmmoRifles</parent>
+		<iconPath>UI/Icons/ThingCategories/CaliberRifle</iconPath>
+	</ThingCategoryDef>
+
+	<!-- ==================== AmmoSet ========================== -->
+
+	<CombatExtended.AmmoSetDef> 
+		<defName>AmmoSet_303British</defName>
+		<label>.303 British</label>
+		<ammoTypes> <!-- This list ties ammo items together to corresponding projectile. -->
+			<Ammo_303British_FMJ>Bullet_303British_FMJ</Ammo_303British_FMJ>
+			<Ammo_303British_AP>Bullet_303British_AP</Ammo_303British_AP>
+			<Ammo_303British_HP>Bullet_303British_HP</Ammo_303British_HP>
+			<Ammo_303British_Incendiary>Bullet_303British_Incendiary</Ammo_303British_Incendiary>
+			<Ammo_303British_HE>Bullet_303British_HE</Ammo_303British_HE>
+			<Ammo_303British_Sabot>Bullet_303British_Sabot</Ammo_303British_Sabot>
+		</ammoTypes>
+		<similarTo>AmmoSet_Rifle</similarTo> <!-- In 'Generic Ammo' mode, this ammo set is replaced by the `similarTo` ammo set. -->
+	</CombatExtended.AmmoSetDef>
 
 
+	<!-- ==================== Ammo ========================== -->
 
-</Patch>
+	<ThingDef Class="CombatExtended.AmmoDef" Name="303BritishBase" ParentName="SmallAmmoBase" Abstract="True">
+		<description>Large rifle bullet found mostly in outdated bolt-action firearms.</description>
+		<statBases>
+			<Mass>0.026</Mass>
+			<Bulk>0.03</Bulk>
+		</statBases>
+		<tradeTags>
+			<li>CE_AutoEnableTrade</li> <!-- This lets traders stock this kind of ammo. -->
+			<li>CE_AutoEnableCrafting</li> <!-- This adds the ammo recipes to the Loading Bench when the ammo set is in-use. -->
+		</tradeTags>
+		<thingCategories>
+			<li>Ammo303British</li>
+		</thingCategories>
+	</ThingDef>
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="303BritishBase">
+		<defName>Ammo_303British_FMJ</defName>
+		<label>.303 British (FMJ)</label>
+		<graphicData>
+			<texPath>Things/Ammo/Rifle/Clip/FMJ</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>0.12</MarketValue>
+		</statBases>
+		<ammoClass>FullMetalJacket</ammoClass> <!-- What ammo type appears on the ammo selector when loading it? Note: AmmoClass must be unique within the ammo set, or the system cannot distinguish between the two items. -->
+		<cookOffProjectile>Bullet_303British_FMJ</cookOffProjectile> <!-- If this round cooks off without `Realistic Cookoff` enabled, what projectile spawns? -->
+	</ThingDef>
+
+	<!-- ================== Projectiles ================== -->
+
+	<ThingDef Name="Base303BritishBullet" ParentName="BaseBulletCE" Abstract="true">
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<damageDef>Bullet</damageDef>
+			<speed>147</speed>
+			<dropsCasings>true</dropsCasings> <!-- Does the weapon spit out empty casing when it fires? -->
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="Base303BritishBullet">
+		<defName>Bullet_303British_FMJ</defName>
+		<label>.303 British bullet (FMJ)</label>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<damageAmountBase>20</damageAmountBase>
+			<armorPenetrationSharp>6.5</armorPenetrationSharp>
+			<armorPenetrationBlunt>67</armorPenetrationBlunt>
+		</projectile>
+	</ThingDef>
+
+	<!-- ==================== Recipes ========================== -->
+
+	<RecipeDef ParentName="AmmoRecipeBase">
+		<defName>MakeAmmo_303British_FMJ</defName> <!-- This defName must be in the format of `MakeAmmo_[Ammo Item Name]. -->
+		<label>make .303 British (FMJ) cartridge x500</label>
+		<description>Craft 500 .303 British (FMJ) cartridges.</description>
+		<jobString>Making .303 British (FMJ) cartridges.</jobString>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>28</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_303British_FMJ>500</Ammo_303British_FMJ>
+		</products>
+		<workAmount>2800</workAmount>
+	</RecipeDef>
+
+</Defs>
 ```
+Combat Extended's ammo system works off of a system called the AmmoInjector, various elements of which parts of each AmmoSetDef keys off of. When the game is launched, the injector finds all of the ammo sets that are in use and loads those, leaving unused sets unloaded. This way, only ammunition actively in use appears in-game, preventing clutter and improving load times.
+
+The AmmoSetDef is also what marries the projectile to the ammo item, ensuring that the type of bullet loaded is the same type of bullet that comes out of the barrel. While the details of the ammo system are fairly complicated, you generally don't have to worry about it. In most cases, you can just use an existing ammo set as a template and adjust the stats to your liking.
 
 # Patch Troubleshooting 
 
